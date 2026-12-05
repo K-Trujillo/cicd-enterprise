@@ -8,7 +8,7 @@ on:
 
 env:
   # Must match student_name in terraform.tfvars
-  TF_VAR_student_name: "kris"
+  TF_VAR_student_name: "krispt"
 
 jobs:
   check:
