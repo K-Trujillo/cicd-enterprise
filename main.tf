@@ -180,17 +180,17 @@ resource "docker_container" "windows" {
     "DISK_SIZE=${each.value.disk}",
   ]
 
-#  devices {
-#    host_path      = "/dev/kvm"
-#    container_path = "/dev/kvm"
-#    permissions    = "rwm"
-#  }
+  #  devices {
+  #    host_path      = "/dev/kvm"
+  #    container_path = "/dev/kvm"
+  #    permissions    = "rwm"
+  #  }
 
-#  devices {
-#    host_path      = "/dev/net/tun"
-#    container_path = "/dev/net/tun"
-#    permissions    = "rwm"
-#  }
+  #  devices {
+  #    host_path      = "/dev/net/tun"
+  #    container_path = "/dev/net/tun"
+  #    permissions    = "rwm"
+  #  }
 
   capabilities {
     add = ["CAP_NET_ADMIN"]
