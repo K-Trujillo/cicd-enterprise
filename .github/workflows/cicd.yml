@@ -156,3 +156,19 @@ jobs:
         with:
           name: service-evidence
           path: svc-evidence
+
+      - name: Collect boot evidence
+        if: failure()
+        run: |
+          mkdir -p boot-evidence
+          for c in "$TF_VAR_student_name-win11" "$TF_VAR_student_name-win2025" "$TF_VAR_student_name-gitea" "$TF_VAR_student_name-apache"; do
+            docker inspect "$c" > "boot-evidence/$c.inspect" 2>&1 || true
+            docker logs --tail 200 "$c" > "boot-evidence/$c.log" 2>&1 || true
+          done
+
+      - name: Upload boot evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot-evidence
+          path: boot-evidence
