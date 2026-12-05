@@ -102,7 +102,7 @@ locals {
       disk_gb   = 64
     }
     win2025 = {
-      version   = "10"
+      version   = "2025"
       memory_mb = 4096
       vcpu      = 2
       disk_gb   = 64
@@ -180,17 +180,17 @@ resource "docker_container" "windows" {
     "DISK_SIZE=${each.value.disk}",
   ]
 
-  #  devices {
-  #    host_path      = "/dev/kvm"
-  #    container_path = "/dev/kvm"
-  #    permissions    = "rwm"
-  #  }
+  devices {
+    host_path      = "/dev/kvm"
+    container_path = "/dev/kvm"
+    permissions    = "rwm"
+  }
 
-  #  devices {
-  #    host_path      = "/dev/net/tun"
-  #    container_path = "/dev/net/tun"
-  #    permissions    = "rwm"
-  #  }
+  devices {
+    host_path      = "/dev/net/tun"
+    container_path = "/dev/net/tun"
+    permissions    = "rwm"
+  }
 
   capabilities {
     add = ["CAP_NET_ADMIN"]
