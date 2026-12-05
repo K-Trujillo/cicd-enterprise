@@ -1,3 +1,4 @@
+
 # Part 1, providers & student_name
 terraform {
   required_providers {
@@ -102,7 +103,8 @@ locals {
       disk_gb   = 64
     }
     win2025 = {
-      version   = "2025"
+      # Change ver back to 2025
+      version   = "10"
       memory_mb = 4096
       vcpu      = 2
       disk_gb   = 64
@@ -192,9 +194,9 @@ resource "docker_container" "windows" {
     permissions    = "rwm"
   }
 
-  capabilities {
-    add = ["CAP_NET_ADMIN"]
-  }
+  #capabilities {
+  #  add = ["CAP_NET_ADMIN"]
+  #}
 
   ports {
     internal = 8006
@@ -225,7 +227,8 @@ resource "docker_container" "windows" {
   restart      = "unless-stopped"
   stop_timeout = 120
 
-  depends_on = [docker_volume.win_storage]
+  # change back to win_storage
+  depends_on = [docker_volume.in_storage]
 }
 
 output "windows_containers" {
