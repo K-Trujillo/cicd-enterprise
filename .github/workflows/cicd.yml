@@ -52,7 +52,7 @@ jobs:
       - name: Policy tests
         run: bash policies/check.sh plan.json service-images.yaml
 
- deploy:
+  deploy:
     needs: [check, services-test]
     # Pull requests check only: only a push can reach the approval gate and the
     # machine that runs the Windows VM containers
