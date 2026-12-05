@@ -168,64 +168,64 @@ resource "docker_volume" "win_storage" {
 # with password "admin" unless USERNAME/PASSWORD env is set (kept out of
 # state and plan artifacts on purpose).
 resource "docker_container" "windows" {
-#  for_each = local.windows
+  #  for_each = local.windows
 
-#  name  = each.key
-#  image = "dockurr/windows"
+  #  name  = each.key
+  #  image = "dockurr/windows"
 
-#  env = [
-#    "VERSION=${each.value.version}",
-#    "RAM_SIZE=${each.value.ram}",
-#    "CPU_CORES=${each.value.cpus}",
-#    "DISK_SIZE=${each.value.disk}",
-#  ]
+  #  env = [
+  #    "VERSION=${each.value.version}",
+  #    "RAM_SIZE=${each.value.ram}",
+  #    "CPU_CORES=${each.value.cpus}",
+  #    "DISK_SIZE=${each.value.disk}",
+  #  ]
 
-#  devices {
-#    host_path      = "/dev/kvm"
-#    container_path = "/dev/kvm"
-#    permissions    = "rwm"
-#  }
+  #  devices {
+  #    host_path      = "/dev/kvm"
+  #    container_path = "/dev/kvm"
+  #    permissions    = "rwm"
+  #  }
 
-#  devices {
-#    host_path      = "/dev/net/tun"
-#    container_path = "/dev/net/tun"
-#    permissions    = "rwm"
-#  }
+  #  devices {
+  #    host_path      = "/dev/net/tun"
+  #    container_path = "/dev/net/tun"
+  #    permissions    = "rwm"
+  #  }
 
-#  capabilities {
-#    add = ["CAP_NET_ADMIN"]
-#  }
+  #  capabilities {
+  #    add = ["CAP_NET_ADMIN"]
+  #  }
 
-#  ports {
-#    internal = 8006
-#    external = each.value.viewer_port
-#    ip       = var.bind_ip
-#    protocol = "tcp"
-#  }
+  #  ports {
+  #    internal = 8006
+  #    external = each.value.viewer_port
+  #    ip       = var.bind_ip
+  #    protocol = "tcp"
+  #  }
 
-#  ports {
-#    internal = 3389
-#    external = each.value.rdp_port
-#    ip       = var.bind_ip
-#    protocol = "tcp"
-#  }
+  #  ports {
+  #    internal = 3389
+  #    external = each.value.rdp_port
+  #    ip       = var.bind_ip
+  #    protocol = "tcp"
+  #  }
 
-#  ports {
-#    internal = 3389
-#    external = each.value.rdp_port
-#    ip       = var.bind_ip
-#    protocol = "udp"
-#  }
+  #  ports {
+  #    internal = 3389
+  #    external = each.value.rdp_port
+  #    ip       = var.bind_ip
+  #    protocol = "udp"
+  #  }
 
-#  volumes {
-#    volume_name    = docker_volume.win_storage[each.key].name
-#    container_path = "/storage"
-#  }
+  #  volumes {
+  #    volume_name    = docker_volume.win_storage[each.key].name
+  #    container_path = "/storage"
+  #  }
 
-#  restart      = "unless-stopped"
-#  stop_timeout = 120
+  #  restart      = "unless-stopped"
+  #  stop_timeout = 120
 
-#  depends_on = [docker_volume.win_storage]
+  #  depends_on = [docker_volume.win_storage]
 }
 
 output "windows_containers" {
