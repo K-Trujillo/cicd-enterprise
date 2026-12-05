@@ -9,4 +9,4 @@ echo -e "${green}Autogit. Commit MSG: ${msg}. ${clear}"
 
 git add .
 git commit -m "${msg}"
-git push
+git push -u origin cicd-enterprise
